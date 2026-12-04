@@ -621,7 +621,7 @@
   <main class="main-wrap" id="mainWrap">
     <section class="hero-card">
       <div>
-        <div class="pill-badge">🐰 Minnoş v1.2 · Windows 7 / 8 / 10 / 11</div>
+        <div class="pill-badge" id="versionBadge">🐰 Minnoş v1.2.0 · Windows 7 / 8 / 10 / 11</div>
         <h1 class="hero-title">Salam Nigar! Mən Minnoş ♥</h1>
         <p class="hero-desc">
           Ekranında özü hoppanıb gəzən, acıxanda yerkökü istəyən, mahnı açanda qulaqlıq taxıb rəqs edən, arada sənə gizli sevgi məktubları qoyan ultra yüngül dostun.
@@ -823,6 +823,24 @@
       }
 
       var downloadBtn = document.getElementById('downloadBtn');
+      var versionBadge = document.getElementById('versionBadge');
+
+      // Automatically sync Download URL and version badge from version.json!
+      if (window.fetch) {
+        fetch('version.json?t=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data) return;
+            if (data.downloadUrl && data.downloadUrl.indexOf('https://') === 0) {
+              downloadBtn.href = data.downloadUrl;
+            }
+            if (data.version && versionBadge) {
+              versionBadge.textContent = '🐰 Minnoş v' + data.version + ' · Windows 7 / 8 / 10 / 11';
+            }
+          })
+          .catch(function () {});
+      }
+
       downloadBtn.addEventListener('click', function () {
         bunnyImg.src = 'img/' + currentStyle + '_11_joy_1.png';
         speechBubble.textContent = 'Gəlirəm, Nigar! Enən Minnos.exe-yə 2 dəfə kliklə ♥';
