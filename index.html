@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nigar üçün Balaca Sürpriz ♥ — Minnoş</title>
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff9fb;
+      --bg-2: #ffeef4;
+      --bg-3: #fff5ec;
+      --card: rgba(255, 255, 255, 0.88);
+      --border: rgba(244, 152, 184, 0.34);
+      --rose: #e95b8f;
+      --rose-dark: #c93b71;
+      --rose-soft: #ffd7e6;
+      --ink: #472133;
+      --muted: #7c4b60;
+      --gold: #f5b942;
+      --shadow: 0 22px 54px rgba(196, 70, 120, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 18% 15%, var(--bg-2), transparent 52%),
+                  radial-gradient(circle at 85% 22%, var(--bg-3), transparent 48%),
+                  linear-gradient(165deg, var(--bg-1) 0%, #ffeef5 55%, #fff7f2 100%);
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating hearts layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-heart {
+      position: absolute;
+      bottom: -36px;
+      color: rgba(233, 91, 143, 0.24);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+      12% { opacity: 0.75; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-112vh) translateX(26px) rotate(18deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ==================== ACT 1: CUTE WAX-SEALED ENVELOPE ENTRANCE ==================== */
+    .entrance-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.92), rgba(255, 236, 244, 0.96));
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    }
+
+    .entrance-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entrance-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--rose-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(233, 91, 143, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .entrance-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(38px, 7vw, 58px);
+      line-height: 1.08;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+    }
+
+    .entrance-sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 380px;
+      line-height: 1.6;
+      margin-bottom: 34px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 248px;
+      height: 168px;
+      cursor: pointer;
+      animation: gentleBob 3.1s ease-in-out infinite;
+      margin-bottom: 30px;
+      filter: drop-shadow(0 20px 34px rgba(214, 72, 124, 0.22));
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrap:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffd1e2, #ffbad4);
+      border: 2px solid #f79cbe;
+    }
+
+    .envelope-peek-bunny {
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      width: 112px;
+      height: 112px;
+      transform: translateX(-50%) translateY(18px);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .envelope-wrap.opening .envelope-peek-bunny {
+      transform: translateX(-50%) translateY(-48px) scale(1.08);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff7fa 0%, #ffe6f0 100%);
+      border: 2px solid #f4a4c2;
+      clip-path: polygon(0 16%, 50% 56%, 100% 16%, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 102px;
+      background: linear-gradient(180deg, #ffdfec 0%, #ffc4db 100%);
+      border-top: 2px solid #f4a4c2;
+      border-radius: 18px 18px 0 0;
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .envelope-wrap.opening .envelope-flap {
+      transform: rotateX(165deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 84px;
+      width: 48px;
+      height: 48px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff79ab, #db3872);
+      border: 3px solid #ffe4ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      z-index: 4;
+      box-shadow: 0 8px 18px rgba(219, 56, 114, 0.35);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-wrap.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 0;
+    }
+
+    .btn-open-surprise {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f06599, #d93f79);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(217, 63, 121, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-open-surprise:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(217, 63, 121, 0.42);
+    }
+
+    /* ==================== ACT 2: MAIN SHOWCASE & DOWNLOAD ==================== */
+    .main-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .main-wrap.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 32px;
+      padding: 34px 28px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 780px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 26px 20px;
+      }
+      .cta-row, .style-pills, .hero-meta { justify-content: center; }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff0f6;
+      border: 1px solid #f7bdd3;
+      color: var(--rose-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(40px, 6vw, 56px);
+      line-height: 1.05;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 30px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f2689b 0%, #d83b75 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16.5px;
+      font-weight: 800;
+      box-shadow: 0 14px 32px rgba(216, 59, 117, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 38px rgba(216, 59, 117, 0.44);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #8f5b70;
+    }
+
+    /* Interactive Bunny Stage */
+    .pet-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 60%, #fff6fa 0%, #ffe6f0 100%);
+      border: 1.5px solid rgba(244, 152, 184, 0.42);
+      border-radius: 26px;
+      padding: 24px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 335px;
+      overflow: hidden;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid #f4a4c0;
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      max-width: 280px;
+      box-shadow: 0 8px 20px rgba(214, 72, 124, 0.12);
+      margin-bottom: 10px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-right: 1.5px solid #f4a4c0;
+      border-bottom: 1.5px solid #f4a4c0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .bunny-interactive {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bunny-interactive:hover {
+      transform: scale(1.05);
+    }
+
+    .bunny-interactive:active {
+      transform: scale(0.94);
+    }
+
+    .bunny-interactive img {
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(168, 56, 98, 0.16));
+      animation: softFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .tap-hint {
+      font-size: 12px;
+      color: #9e657c;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .style-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .style-pill {
+      border: 1.5px solid #f3b2cb;
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .style-pill.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(233, 91, 143, 0.3);
+    }
+
+    .pop-heart {
+      position: absolute;
+      font-size: 18px;
+      color: var(--rose);
+      pointer-events: none;
+      animation: popHeart 0.9s ease-out forwards;
+    }
+
+    @keyframes popHeart {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -62px) scale(1.3); opacity: 0; }
+    }
+
+    /* 3-Step Easy Setup Box */
+    .steps-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 12px 32px rgba(196, 70, 120, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-item {
+      background: #fff9fb;
+      border: 1px solid #f7cddc;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-item h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .smartscreen-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #fff4f8;
+      border: 1px dashed #ef9ab8;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #6d364c;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 760px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(196, 70, 120, 0.06);
+    }
+
+    .feat-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .feat-card h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .feat-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13.5px;
+      color: #935c73;
+      padding-top: 8px;
+    }
+
+    .footer-note strong {
+      color: var(--rose-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- ACT 1: CUTE WAX-SEALED ENVELOPE ENTRANCE -->
+  <section class="entrance-screen" id="entranceScreen" aria-label="Sürpriz giriş">
+    <div class="entrance-tag">✨ Xüsusi olaraq Nigar üçün</div>
+    <h1 class="entrance-title">Sənin üçün balaca bir sürpriz var ♥</h1>
+    <p class="entrance-sub">
+      Kompüterin qarşısında heç vaxt tək qalmayasan deyə, sənə şirin bir masaüstü dostu göndərdilər...
+    </p>
+
+    <div class="envelope-wrap" id="envelopeBtn" role="button" tabindex="0" aria-label="Zərfi aç">
+      <div class="envelope-back"></div>
+      <img class="envelope-peek-bunny" src="img/tuklu_minnos_14_heart_hug.png" alt="Minnoş" />
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">♥</div>
+    </div>
+
+    <button class="btn-open-surprise" id="openSurpriseBtn" type="button">
+      💌 Zərfi aç
+    </button>
+  </section>
+
+  <!-- ACT 2: MAIN SHOWCASE & 1-CLICK DOWNLOAD -->
+  <main class="main-wrap" id="mainWrap">
+    <section class="hero-card">
+      <div>
+        <div class="pill-badge">🐰 Minnoş v1.2 · Windows 7 / 8 / 10 / 11</div>
+        <h1 class="hero-title">Salam Nigar! Mən Minnoş ♥</h1>
+        <p class="hero-desc">
+          Ekranında özü hoppanıb gəzən, acıxanda yerkökü istəyən, mahnı açanda qulaqlıq taxıb rəqs edən, arada sənə gizli sevgi məktubları qoyan ultra yüngül dostun.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn-download"
+            id="downloadBtn"
+            href="https://github.com/alimmmdov020-star/minnos-app/releases/download/v1.2.0/Minnos.exe"
+          >
+            ♥ Minnoşu Yüklə (3.9 MB)
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>✓ ZIP çıxarmağa ehtiyac yoxdur</span>
+          <span>✓ 3 stil içində hazırdır</span>
+          <span>✓ Zəif notbukda donmur (~28 MB RAM)</span>
+        </div>
+      </div>
+
+      <div class="pet-stage" id="petStage">
+        <div class="speech-bubble" id="speechBubble">
+          Salam Nigar! Üstümə kliklə, sığalla məni ♥
+        </div>
+
+        <div class="bunny-interactive" id="bunnyTap" title="Minnoşu sığalla!">
+          <img id="bunnyImg" src="img/tuklu_minnos_14_heart_hug.png" alt="Minnoş dovşan" />
+        </div>
+
+        <div class="tap-hint">Minnoşun üstünə kliklə və ya geyimini dəyiş ✨</div>
+
+        <div class="style-pills" role="tablist" aria-label="Minnoş stilləri">
+          <button class="style-pill active" data-style="tuklu_minnos" type="button">1. Tüklü</button>
+          <button class="style-pill" data-style="klasik_minnos" type="button">2. Klassik</button>
+          <button class="style-pill" data-style="zerif_minnos" type="button">3. Zərif</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-card">
+      <h2 class="section-heading">🎀 3 sadə addımda ekranında canlansın</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <h3>Minnoşu Yüklə</h3>
+          <p>Yuxarıdakı çəhrayı düyməyə bas — cəmi 3.9 MB-lıq <strong>Minnos.exe</strong> birbaşa kompüterinə enəcək.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <h3>İki dəfə kliklə</h3>
+          <p>Enən <strong>Minnos.exe</strong> faylını aç. Heç bir əlavə proqram və ya ZIP açmağa ehtiyac yoxdur.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <h3>"Bəli, Başla!" bas</h3>
+          <p>Minnoş masaüstündə öz şirin ikonunu yaradacaq və elə həmin an ekranında salam verəcək ♥</p>
+        </div>
+      </div>
+      <div class="smartscreen-note">
+        <strong>Kiçik qeyd:</strong> İlk dəfə açanda Windows mavi <em>"Windows protected your PC"</em> ekranı göstərə bilər (öz hazırladığımız şəxsi tətbiq olduğuna görə). Sadəcə <strong>More info (Ətraflı)</strong> → <strong>Run anyway (Yenə də işlət)</strong> basın — tam təhlükəsizdir! ♥
+      </div>
+    </section>
+
+    <section class="features-grid" aria-label="Xüsusiyyətlər">
+      <article class="feat-card">
+        <span class="feat-icon">🎀</span>
+        <h3>3 Canlı Görünüş</h3>
+        <p>Tüklü, qırmızı şərfli Klassik və çiçəkli Zərif Minnoş — sağ kliklə 1 saniyəyə dəyiş!</p>
+      </article>
+      <article class="feat-card">
+        <span class="feat-icon">🥕</span>
+        <h3>Acıxanda Yedizdir</h3>
+        <p>Arada <em>"Acıxdım!"</em> deyir və ekranda yerkökü çıxır — kliklə ya mausla ona uzat, yesin!</p>
+      </article>
+      <article class="feat-card">
+        <span class="feat-icon">🎧</span>
+        <h3>DJ Minnoş</h3>
+        <p>YouTube və ya Spotify-da mahnı qoşanda qulaqlıq taxıb rəqs edir, arada şirin zarafat edir.</p>
+      </article>
+      <article class="feat-card">
+        <span class="feat-icon">💌</span>
+        <h3>Gizli Sevgi Məktubu</h3>
+        <p>Arada tapşırıq panelinə çəhrayı zərf qoyur — klikləyəndə sənə xüsusi məktub açılır.</p>
+      </article>
+      <article class="feat-card">
+        <span class="feat-icon">🪟</span>
+        <h3>Canlı Fizika</h3>
+        <p>Qulaqlarından tutub yellə, pəncərələrin başında otursun, yuxarıdan buraxanda süzərək ensin!</p>
+      </article>
+      <article class="feat-card">
+        <span class="feat-icon">✨</span>
+        <h3>Avtomatik Yeniləmə</h3>
+        <p>Gələcəkdə yeni sürpriz heyvan və ya funksiya əlavə ediləndə Minnoş özü xəbər verib yenilənir.</p>
+      </article>
+    </section>
+
+    <footer class="footer-note">
+      Sevgi ilə hazırlandı — <strong>Nigar &amp; Minnoş</strong> ♥
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Ambient gentle floating hearts
+      var ambient = document.getElementById('ambientLayer');
+      var symbols = ['♥', '♡', '✦', '♥'];
+      for (var i = 0; i < 16; i++) {
+        var el = document.createElement('span');
+        el.className = 'ambient-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = (Math.random() * 96 + 2) + '%';
+        el.style.fontSize = (13 + Math.random() * 14) + 'px';
+        el.style.animationDuration = (9 + Math.random() * 10) + 's';
+        el.style.animationDelay = (-Math.random() * 14) + 's';
+        ambient.appendChild(el);
+      }
+
+      // Envelope reveal logic
+      var entrance = document.getElementById('entranceScreen');
+      var mainWrap = document.getElementById('mainWrap');
+      var envelope = document.getElementById('envelopeBtn');
+      var openBtn = document.getElementById('openSurpriseBtn');
+      var hasOpened = false;
+
+      function openSurprise() {
+        if (hasOpened) return;
+        hasOpened = true;
+        envelope.classList.add('opening');
+        setTimeout(function () {
+          entrance.classList.add('opened');
+          mainWrap.classList.add('visible');
+        }, 560);
+      }
+
+      envelope.addEventListener('click', openSurprise);
+      envelope.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSurprise(); }
+      });
+      openBtn.addEventListener('click', openSurprise);
+
+      // Interactive bunny preview + 3-style switcher
+      var currentStyle = 'tuklu_minnos';
+      var tapIndex = 0;
+      var bunnyImg = document.getElementById('bunnyImg');
+      var speechBubble = document.getElementById('speechBubble');
+      var petStage = document.getElementById('petStage');
+      var bunnyTap = document.getElementById('bunnyTap');
+      var styleBtns = document.querySelectorAll('.style-pill');
+
+      var tapReactions = [
+        { pose: '13_pet_love.png', text: 'Mırr... sığal üçün çox sağ ol, Nigar! ♥' },
+        { pose: '09_wave_1.png', text: 'Salam Nigar! Sənin ekranına köçməyə hazıram!' },
+        { pose: '11_joy_1.png', text: 'Uraaa! Birlikdə rəqs edib yerkökü yeyəcəyik!' },
+        { pose: '14_heart_hug.png', text: 'Bu böyük ürək sənin üçündür, canım Nigar ♥' },
+        { pose: '01_idle.png', text: 'Məni yüklə, ekranında həmişə yanında olum ✨' }
+      ];
+
+      var styleGreetings = {
+        tuklu_minnos: 'Tüklü Minnoş: ultra yumşaq və qızılı zınqırovlu! ♥',
+        klasik_minnos: 'Klassik Minnoş: qırmızı şərfimlə çox şirinəm, hə?',
+        zerif_minnos: 'Zərif Minnoş: başımda çiçəklər və qızılı ürəyim var 🌸'
+      };
+
+      function spawnBurstHearts(count) {
+        for (var k = 0; k < count; k++) {
+          var h = document.createElement('span');
+          h.className = 'pop-heart';
+          h.textContent = k % 2 === 0 ? '♥' : '✨';
+          h.style.left = (35 + Math.random() * 30) + '%';
+          h.style.top = (42 + Math.random() * 20) + '%';
+          petStage.appendChild(h);
+          (function (node) {
+            setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 950);
+          })(h);
+        }
+      }
+
+      bunnyTap.addEventListener('click', function () {
+        var r = tapReactions[tapIndex % tapReactions.length];
+        tapIndex++;
+        bunnyImg.src = 'img/' + currentStyle + '_' + r.pose;
+        speechBubble.textContent = r.text;
+        spawnBurstHearts(5);
+      });
+
+      for (var b = 0; b < styleBtns.length; b++) {
+        styleBtns[b].addEventListener('click', function () {
+          var chosen = this.getAttribute('data-style');
+          currentStyle = chosen;
+          for (var j = 0; j < styleBtns.length; j++) {
+            styleBtns[j].classList.toggle('active', styleBtns[j] === this);
+          }
+          bunnyImg.src = 'img/' + currentStyle + '_14_heart_hug.png';
+          speechBubble.textContent = styleGreetings[currentStyle] || 'Salam Nigar! ♥';
+          spawnBurstHearts(4);
+        });
+      }
+
+      var downloadBtn = document.getElementById('downloadBtn');
+      downloadBtn.addEventListener('click', function () {
+        bunnyImg.src = 'img/' + currentStyle + '_11_joy_1.png';
+        speechBubble.textContent = 'Gəlirəm, Nigar! Enən Minnos.exe-yə 2 dəfə kliklə ♥';
+        spawnBurstHearts(9);
+      });
+    })();
+  </script>
+</body>
+</html>
