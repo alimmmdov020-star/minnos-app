@@ -591,6 +591,130 @@
     .footer-note strong {
       color: var(--rose-dark);
     }
+
+    /* ==================== GUIDED DOWNLOAD MODAL ==================== */
+    .guide-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(71, 33, 51, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .guide-modal-backdrop.open {
+      display: flex;
+    }
+
+    .guide-modal {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 28px 64px rgba(196, 70, 120, 0.28);
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .guide-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .guide-modal-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    .guide-close-x {
+      border: none;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-alert {
+      background: #fff5f8;
+      border: 1.5px solid #f7b6ce;
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .guide-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .guide-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+    }
+
+    .guide-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .guide-row h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+
+    .guide-row p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .guide-ok-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -621,7 +745,7 @@
   <main class="main-wrap" id="mainWrap">
     <section class="hero-card">
       <div>
-        <div class="pill-badge" id="versionBadge">🐰 Minnoş v1.2.2 · Windows 7 / 8 / 10 / 11</div>
+        <div class="pill-badge" id="versionBadge">🐰 Minnoş v1.2.3 · Windows 7 / 8 / 10 / 11</div>
         <h1 class="hero-title">Salam Nigar! Mən Minnoş ♥</h1>
         <p class="hero-desc">
           Əlinin sənin üçün göndərdiyi, ekranında özü hoppanıb gəzən, acıxanda yerkökü istəyən, mahnı açanda qulaqlıq taxıb rəqs edən, arada sənə gizli sevgi məktubları qoyan ultra yüngül dostun.
@@ -631,14 +755,15 @@
           <a
             class="btn-download"
             id="downloadBtn"
-            href="https://github.com/alimmmdov020-star/minnos-app/releases/download/v1.2.2/Minnos.exe"
+            href="Minnos.zip"
+            download="Minnos.zip"
           >
-            ♥ Minnoşu Yüklə (3.9 MB)
+            ♥ Minnoşu Yüklə (4.0 MB · ZİP)
           </a>
         </div>
 
         <div class="hero-meta">
-          <span>✓ ZIP çıxarmağa ehtiyac yoxdur</span>
+          <span>✓ Proqram kimi quraşdırılır (Masaüstü + Start Menyu)</span>
           <span>✓ 3 stil içində hazırdır</span>
           <span>✓ Zəif notbukda donmur (~28 MB RAM)</span>
         </div>
@@ -664,26 +789,26 @@
     </section>
 
     <section class="steps-card">
-      <h2 class="section-heading">🎀 3 sadə addımda ekranında canlansın</h2>
+      <h2 class="section-heading">🎀 3 sadə addımda proqram kimi quraşdır</h2>
       <div class="steps-grid">
         <div class="step-item">
           <span class="step-num">1</span>
-          <h3>Minnoşu Yüklə</h3>
-          <p>Yuxarıdakı çəhrayı düyməyə bas — cəmi 3.9 MB-lıq <strong>Minnos.exe</strong> birbaşa kompüterinə enəcək.</p>
+          <h3>Minnos.zip-i Yüklə</h3>
+          <p>Yuxarıdakı çəhrayı düyməyə bas — <strong>Minnos.zip</strong> enəcək. Brauzer <em>"Saxla / Keep"</em> soruşsa, <strong>Cancel basma</strong>!</p>
         </div>
         <div class="step-item">
           <span class="step-num">2</span>
-          <h3>İki dəfə kliklə</h3>
-          <p>Enən <strong>Minnos.exe</strong> faylını aç. Heç bir əlavə proqram və ya ZIP açmağa ehtiyac yoxdur.</p>
+          <h3>MinnosQurasdir.exe-ni Aç</h3>
+          <p>Enən <strong>Minnos.zip</strong> qovluğunu aç və içindəki <strong>MinnosQurasdir.exe</strong> proqramına 2 dəfə kliklə.</p>
         </div>
         <div class="step-item">
           <span class="step-num">3</span>
-          <h3>"Bəli, Başla!" bas</h3>
-          <p>Minnoş masaüstündə öz şirin ikonunu yaradacaq və elə həmin an ekranında salam verəcək ♥</p>
+          <h3>İcazələri Təsdiqlə &amp; Başla!</h3>
+          <p>Açılan proqramda bütün icazələr ekranda görünəcək — <strong>"İcazə ver və Aktivləşdir"</strong> bas, Minnoş proqram kimi düşsün ♥</p>
         </div>
       </div>
       <div class="smartscreen-note">
-        <strong>Kiçik qeyd:</strong> İlk dəfə açanda Windows mavi <em>"Windows protected your PC"</em> ekranı göstərə bilər (öz hazırladığımız şəxsi tətbiq olduğuna görə). Sadəcə <strong>More info (Ətraflı)</strong> → <strong>Run anyway (Yenə də işlət)</strong> basın — tam təhlükəsizdir! ♥
+        <strong>Kiçik qeyd:</strong> İlk dəfə açanda Windows mavi <em>"Windows protected your PC"</em> ekranı göstərə bilər (şəxsi tətbiq olduğuna görə). Sadəcə <strong>More info (Ətraflı)</strong> → <strong>Run anyway (Yenə də işlət)</strong> basın — quraşdırıcı bundan sonra bloku özü təmizləyəcək! ♥
       </div>
     </section>
 
@@ -724,6 +849,46 @@
       Sevgi ilə hazırlandı — <strong>Əli &amp; Minnoş → Nigar</strong> ♥
     </footer>
   </main>
+
+  <!-- GUIDED DOWNLOAD & PERMISSIONS MODAL -->
+  <div class="guide-modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="guide-modal">
+      <div class="guide-modal-head">
+        <h2 id="guideModalTitle">💌 Yükləmə Başladı! Cancel Basma ♥</h2>
+        <button class="guide-close-x" id="guideCloseX" type="button" aria-label="Bağla">×</button>
+      </div>
+
+      <div class="guide-alert">
+        <strong>Diqqət:</strong> Chrome və ya Edge ilk dəfə yükləyəndə icazə soruşa bilər. Əsla <strong>Cancel / Delete</strong> basma — aşağıdakı 3 addımı izlə:
+      </div>
+
+      <div class="guide-list">
+        <div class="guide-row">
+          <span class="guide-badge">1</span>
+          <div>
+            <h4>Brauzerdə "Saxla / Keep" seç</h4>
+            <p>Edge və ya Chrome sağ yuxarıda/aşağıda xəbərdarlıq göstərərsə: <strong>••• → Keep (Saxla) → Show more → Keep anyway</strong> bas.</p>
+          </div>
+        </div>
+        <div class="guide-row">
+          <span class="guide-badge">2</span>
+          <div>
+            <h4>Minnos.zip-i aç → MinnosQurasdir.exe-ni işlət</h4>
+            <p>Windows mavi <em>"Windows protected your PC"</em> ekranı açsa: <strong>More info (Ətraflı)</strong> → <strong>Run anyway (Yenə də işlət)</strong> bas.</p>
+          </div>
+        </div>
+        <div class="guide-row">
+          <span class="guide-badge">3</span>
+          <div>
+            <h4>Proqramın içindən Minnoşu Aktivləşdir</h4>
+            <p>Açılan quraşdırıcı bütün icazələri ekranda göstərəcək — <strong>"♥ İcazə ver və Minnoşu Aktivləşdir"</strong> düyməsinə bas, hazır!</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="guide-ok-btn" id="guideOkBtn" type="button">Başa düşdüm, davam et ♥</button>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -831,7 +996,7 @@
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (data) {
             if (!data) return;
-            if (data.downloadUrl && data.downloadUrl.indexOf('https://') === 0) {
+            if (data.downloadUrl && (data.downloadUrl.indexOf('https://') === 0 || data.downloadUrl === 'Minnos.zip')) {
               downloadBtn.href = data.downloadUrl;
             }
             if (data.version && versionBadge) {
@@ -841,10 +1006,27 @@
           .catch(function () {});
       }
 
+      var guideModal = document.getElementById('guideModal');
+      var guideCloseX = document.getElementById('guideCloseX');
+      var guideOkBtn = document.getElementById('guideOkBtn');
+
+      function closeGuide() {
+        if (guideModal) guideModal.classList.remove('open');
+      }
+
+      if (guideCloseX) guideCloseX.addEventListener('click', closeGuide);
+      if (guideOkBtn) guideOkBtn.addEventListener('click', closeGuide);
+      if (guideModal) {
+        guideModal.addEventListener('click', function (e) {
+          if (e.target === guideModal) closeGuide();
+        });
+      }
+
       downloadBtn.addEventListener('click', function () {
         bunnyImg.src = 'img/' + currentStyle + '_11_joy_1.png';
-        speechBubble.textContent = 'Gəlirəm, Nigar! Enən Minnos.exe-yə 2 dəfə kliklə ♥';
+        speechBubble.textContent = 'Gəlirəm, Nigar! Enən Minnos.zip-i aç və quraşdırıcıya bas ♥';
         spawnBurstHearts(9);
+        if (guideModal) guideModal.classList.add('open');
       });
     })();
   </script>

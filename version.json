@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
-  "downloadUrl": "https://github.com/alimmmdov020-star/minnos-app/releases/download/v1.2.2/Minnos.exe",
-  "notes": "Mouse qovma zamanı takılı qalma baqı tam düzəldildi + canlı qaçış effekti (toz buludu & sürət xətləri) əlavə olundu!"
+  "version": "1.2.3",
+  "downloadUrl": "https://alimmmdov020-star.github.io/minnos-app/Minnos.zip",
+  "notes": "Proqram quraşdırıcısı (MinnosQurasdir.exe) əlavə edildi: Masaüstü/Start Menyu ikonu, icazə ekranı və brauzer yükləmə bələdçisi!"
 }
